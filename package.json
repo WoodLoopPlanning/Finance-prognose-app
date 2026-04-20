@@ -1,0 +1,9 @@
+{
+  "name": "wood-loop-finance-prognose",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lokale scenario-app voor Wood Loop finance prognoses.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

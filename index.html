@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wood Loop Finance Prognose</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-logo-mark">WL</div>
+        <div class="sidebar-spacer" aria-hidden="true"></div>
+      </aside>
+
+      <div class="main-shell">
+        <header class="topbar">
+          <div class="topbar-brand">
+            <img class="topbar-logo" src="./wood-loop-logo.svg" alt="Wood Loop" />
+          </div>
+          <div class="topbar-actions">
+            <div id="app-security-status" class="app-security-status" hidden>
+              <button id="logout-button" class="logout-button" type="button">Uitloggen</button>
+            </div>
+            <button class="user-pill" type="button">
+              <span class="user-pill-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 12a4 4 0 1 0-4-4a4 4 0 0 0 4 4zM4 20a8 8 0 0 1 16 0" />
+                </svg>
+              </span>
+              <span>Marijn van den Boomgaard</span>
+            </button>
+          </div>
+        </header>
+
+        <main class="content-shell">
+          <section class="page-intro">
+            <div>
+              <h1>Finance prognose overzicht</h1>
+              <p class="breadcrumb">Administratie / Prognoses</p>
+            </div>
+            <div class="hero-stats" id="hero-stats"></div>
+          </section>
+
+          <section class="workspace-layout">
+            <aside class="workspace-side">
+              <div class="panel scenario-panel">
+                <div class="panel-header">
+                  <div>
+                    <p class="panel-kicker">Scenario's</p>
+                    <h2>Vergelijk en bewaar</h2>
+                  </div>
+                  <button id="new-scenario-button" class="secondary-button">Nieuw scenario</button>
+                </div>
+                <div id="scenario-list" class="scenario-list"></div>
+              </div>
+
+              <div class="panel assumptions-panel">
+                <div class="panel-header">
+                  <div>
+                    <p class="panel-kicker">Modelaannames</p>
+                    <h2>Vast ingestelde logistiek</h2>
+                  </div>
+                </div>
+                <div id="fixed-assumptions" class="assumption-grid"></div>
+              </div>
+            </aside>
+
+            <section class="workspace-main">
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <p class="panel-kicker">Invoer</p>
+                    <h2 id="scenario-title">Scenario</h2>
+                  </div>
+                  <div class="panel-actions">
+                    <button id="duplicate-scenario-button" class="secondary-button">Dupliceer</button>
+                    <button id="reset-scenario-button" class="ghost-button">Reset naar basis</button>
+                  </div>
+                </div>
+                <form id="scenario-form" class="form-grid"></form>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <p class="panel-kicker">Kern-KPI's</p>
+                    <h2>5-jaars overzicht</h2>
+                  </div>
+                </div>
+                <div id="kpi-cards" class="kpi-grid"></div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <p class="panel-kicker">Vergelijking</p>
+                    <h2>Basisscenario vs. scenario met opties</h2>
+                  </div>
+                </div>
+                <div id="comparison-chart" class="chart-grid"></div>
+              </div>
+
+              <div class="panel panel-table">
+                <div class="panel-header">
+                  <div>
+                    <p class="panel-kicker">Jaaranalyse</p>
+                    <h2>Financieel model en logistieke KPI's</h2>
+                  </div>
+                </div>
+                <div id="financial-model-summary" class="financial-model-summary"></div>
+                <div class="table-wrap">
+                  <table id="results-table"></table>
+                </div>
+              </div>
+            </section>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <template id="scenario-item-template">
+      <button class="scenario-item">
+        <span class="scenario-name"></span>
+        <span class="scenario-meta"></span>
+      </button>
+    </template>
+
+    <div id="metric-popup" class="metric-popup" hidden>
+      <div id="metric-popup-backdrop" class="metric-popup-backdrop"></div>
+      <div class="metric-popup-card" role="dialog" aria-modal="true" aria-labelledby="metric-popup-title">
+        <div class="metric-popup-header">
+          <div>
+            <p class="panel-kicker">Berekening</p>
+            <h3 id="metric-popup-title">Metric</h3>
+          </div>
+          <button id="metric-popup-close" class="ghost-button metric-popup-close" type="button">Sluit</button>
+        </div>
+        <div id="metric-popup-body" class="metric-popup-body"></div>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
